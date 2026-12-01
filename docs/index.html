@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the EnsignGrader instructor workflow with synthetic written and video submissions.">
+  <title>EnsignGrader | Review demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="./">EnsignGrader</a>
+    <a href="https://github.com/hollyhackerteacher/EnsignGrader-ExpertFlow-Review">Source and setup</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Demo grading workspace</h1>
+      <p>Review synthetic submissions, adjust the rubric, and finalize feedback. Changes last until you reset or reload the demo.</p>
+    </section>
+    <div class="toolbar">
+      <nav aria-label="Assignment type">
+        <button type="button" data-mode="video" aria-pressed="true">Video / Prove</button>
+        <button type="button" data-mode="ponder" aria-pressed="false">Written / Ponder</button>
+      </nav>
+      <button type="button" class="quiet" id="reset">Reset demo</button>
+    </div>
+    <div class="workspace">
+      <aside aria-labelledby="queue-title">
+        <h2 id="queue-title">Submissions</h2>
+        <p id="queue-count"></p>
+        <ul id="queue"></ul>
+      </aside>
+      <section class="review" aria-labelledby="assignment-title">
+        <div class="review-header">
+          <div>
+            <p id="assignment-type"></p>
+            <h2 id="assignment-title"></h2>
+          </div>
+          <div class="score" aria-live="polite">
+            <strong id="total"></strong>
+            <span id="score-label"></span>
+          </div>
+        </div>
+        <div class="review-columns">
+          <section class="evidence" aria-labelledby="evidence-title">
+            <h3 id="evidence-title">Submission evidence</h3>
+            <div id="recording">
+              <video id="video" controls playsinline preload="auto" poster="assets/sample.jpg" data-clip="assets/sample.mp4">
+                <track kind="captions" label="English" srclang="en" src="assets/sample.vtt">
+              </video>
+              <h4>Evidence timestamps</h4>
+              <ul id="timestamps"></ul>
+            </div>
+            <div id="reflection" hidden></div>
+          </section>
+          <form id="review-form">
+            <h3>Rubric review</h3>
+            <ol id="rubric"></ol>
+            <label for="feedback">Student feedback</label>
+            <textarea id="feedback" rows="5"></textarea>
+            <p class="disclosure" id="disclosure"></p>
+            <div class="actions">
+              <button type="submit" class="primary" id="finalize">Finalize grade</button>
+              <button type="button" id="copy" hidden>Copy feedback</button>
+              <button type="button" id="canvas" hidden>Mark submitted to Canvas</button>
+            </div>
+            <p id="notice" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+    <footer>The demo uses pre-scored samples and simulates Canvas submission tracking in this browser.</footer>
+  </main>
+</body>
+</html>
