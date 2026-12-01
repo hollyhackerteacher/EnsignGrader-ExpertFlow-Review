@@ -1,0 +1,63 @@
+.student-workspace { max-width: 1160px; padding: 36px 32px 60px; margin: auto; }
+.student-layout { display: grid; grid-template-columns: minmax(210px, 280px) minmax(0, 1fr); gap: 28px; }
+.student-workspace h1 { margin-bottom: 22px; }
+#roster-status:not(:empty) { margin-bottom: 16px; }
+.roster { border: 1px solid var(--border); border-radius: 10px; align-self: start; padding: 16px; background: #eeebf8; }
+.roster label { display: block; font-size: 13px; font-weight: 650; }
+.roster input { width: 100%; border: 1px solid #cfc8e4; border-radius: 6px; background: white; padding: 8px 9px; color: var(--ink); margin-top: 5px; }
+#student-list { display: grid; gap: 2px; max-height: 370px; overflow: auto; margin-top: 11px; }
+#student-list a { color: var(--ink); text-decoration: none; font-size: 14px; padding: 8px; overflow-wrap: anywhere; border-radius: 5px; }
+#student-list a:hover, #student-list a[aria-current="page"] { color: #39277a; background: #dfd7f4; }
+.add-student { border-top: 1px solid #d8d0e9; margin-top: 12px; padding-top: 11px; }
+.add-student form { display: grid; gap: 10px; margin-top: 9px; }
+.student-report { min-width: 0; }
+.student-profile-head { background: #30254f; color: white; padding: 23px 24px; border-radius: 10px 10px 0 0; }
+.student-profile-head h2 { font-size: clamp(21px, 4vw, 31px); overflow-wrap: anywhere; }
+.student-profile-head p:not(:empty) { margin-top: 4px; color: #e3d8fa; font-size: 13px; }
+.assignment-scores { display: grid; background: white; border: 1px solid var(--border); border-radius: 0 0 10px 10px; }
+.score-group h3 { color: #493982; font-size: 14px; padding: 15px 18px 8px; }
+.score-group > .empty { padding: 8px 18px 17px; }
+.score-group + .score-group { border-top: 1px solid var(--border); }
+.grade-record { border-top: 1px solid var(--border); }
+.grade-record summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 14px; align-items: center; padding: 12px 18px; }
+.grade-record summary:hover, .grade-record[open] summary { background: #f5f2fd; }
+.grade-record summary > span { min-width: 0; overflow-wrap: anywhere; font-weight: 620; }
+.grade-record summary > strong { font-size: 18px; color: #493982; font-variant-numeric: tabular-nums; }
+.grade-record summary > strong::after { content: " ▾"; font-size: 12px; }
+.grade-record[open] summary > strong::after { content: " ▴"; }
+.grade-meta { display: block; font-size: 12px; font-weight: 450; color: var(--muted); margin-top: 3px; }
+.grade-breakdown { padding: 6px 18px 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.grade-breakdown dl { margin: 10px 0; display: grid; gap: 4px; }
+.grade-breakdown dt { font-weight: 650; margin-top: 5px; }
+.grade-breakdown dd { margin: 0; color: var(--muted); }
+.grade-breakdown p { margin: 7px 0 12px; white-space: pre-wrap; }
+.grade-breakdown a { color: var(--accent); }
+.canvas-gradebook { display: flex; gap: 12px 18px; align-items: start; flex-wrap: wrap; margin-bottom: 20px; }
+.canvas-gradebook label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
+.canvas-gradebook input, .canvas-gradebook select { max-width: 100%; background: white; border: 1px solid #cfc8e4; padding: 8px; border-radius: 6px; color: var(--ink); font: inherit; font-weight: 400; }
+.canvas-gradebook > label { max-width: 100%; min-width: min(250px, 100%); }
+#gradebook-upload { margin-top: 17px; font-size: 14px; }
+#gradebook-form { display: grid; gap: 11px; margin: 8px 0; padding: 12px; border: 1px solid var(--border); background: white; border-radius: 8px; }
+#gradebook-status:not(:empty) { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+#gradebook-overview { padding: 18px; }
+.back-check-ins { border: 0; background: transparent; color: var(--accent); font-size: 13px; margin: 0 0 10px; padding: 3px 0; text-decoration: underline; }
+#gradebook-overview .field-help { line-height: 1.45; }
+.check-in-row { width: 100%; text-align: left; display: grid; gap: 4px; background: transparent; border: 0; border-top: 1px solid var(--border); padding: 11px 6px; color: var(--ink); }
+.check-in-row:first-of-type { margin-top: 12px; }
+.check-in-row:hover { background: var(--soft); }
+.check-in-row span, .canvas-grade-stats span { color: var(--muted); font-size: 12px; }
+#canvas-student { background: #faf9fe; padding: 16px 18px 10px; border: 1px solid var(--border); border-bottom: 0; }
+#canvas-student h3, #canvas-student h4 { margin: 0 0 7px; }
+.canvas-grade-stats { display: flex; gap: 7px 13px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+#canvas-student ul { padding-left: 20px; margin: 0 0 12px; line-height: 1.45; }
+#canvas-student li + li { margin-top: 6px; }
+.canvas-score-group { border-top: 1px solid var(--border); padding: 7px 0; font-size: 13px; }
+.canvas-score-group dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+.canvas-score-group dl dt { overflow-wrap: anywhere; }
+.canvas-score-group dl dd { margin: 0; color: var(--muted); text-align: right; }
+summary { cursor: pointer; }
+@media (max-width: 690px) {
+  .student-workspace { padding: 22px 12px; }
+  .student-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  #student-list { max-height: 170px; }
+}

@@ -1,0 +1,74 @@
+{
+  "1": {
+    "assignment": "1.6 Prove: AWS Academy Enrollment Verification",
+    "submission_type": "screenshots",
+    "tasks": "Check for three items: (1) a screenshot showing the instructor's AWS Academy invitation email, (2) a screenshot showing the student's named comment in the AWS Academy Canvas General Discussion as evidence of enrollment and access, and (3) a written acknowledgment that they reviewed Demo-How to Access Learner Lab, Demo- General Troubleshooting Tips, and Demo- How to Launch Services through the AWS Console. Accept a concise acknowledgment that clearly covers all three. The assignment does not require an extended explanation. Do not reproduce contact details, logins, or credentials in feedback.",
+    "criteria": [
+      {
+        "id": "completion",
+        "title": "Completion of Required Tasks",
+        "description": "The submission shows the invitation, the discussion comment, and acknowledgment of all three demos.",
+        "levels": {
+          "15": "The required evidence meets this criterion.",
+          "12": "The evidence meets most of this criterion.",
+          "8": "The evidence demonstrates meaningful partial work.",
+          "4": "The evidence demonstrates limited work.",
+          "0": "The evidence shows no work for this criterion."
+        }
+      },
+      {
+        "id": "understanding",
+        "title": "Explanation & Understanding",
+        "description": "The brief acknowledgment demonstrates recognition of the assigned demos and their purpose as appropriate to the assignment.",
+        "levels": {
+          "15": "The required evidence meets this criterion.",
+          "12": "The evidence meets most of this criterion.",
+          "8": "The evidence demonstrates meaningful partial work.",
+          "4": "The evidence demonstrates limited work.",
+          "0": "The evidence shows no work for this criterion."
+        }
+      },
+      {
+        "id": "documentation",
+        "title": "Evidence & Documentation",
+        "description": "The images document the invitation and the student’s discussion comment.",
+        "levels": {
+          "15": "The required evidence meets this criterion.",
+          "12": "The evidence meets most of this criterion.",
+          "8": "The evidence demonstrates meaningful partial work.",
+          "4": "The evidence demonstrates limited work.",
+          "0": "The evidence shows no work for this criterion."
+        }
+      },
+      {
+        "id": "communication",
+        "title": "Communication of Technical Concepts",
+        "description": "The student conveys the enrollment verification and demo acknowledgment. A short factual statement is sufficient.",
+        "levels": {
+          "15": "The required evidence meets this criterion.",
+          "12": "The evidence meets most of this criterion.",
+          "8": "The evidence demonstrates meaningful partial work.",
+          "4": "The evidence demonstrates limited work.",
+          "0": "The evidence shows no work for this criterion."
+        }
+      }
+    ]
+  },
+  "2": {
+    "assignment": "2.5 Prove: Virtualization and Server Hardware",
+    "tasks": "Show a launched Windows Server virtual machine in AWS Academy Learner Lab. Verify Windows Server 2023 or later as specified in the assignment (Windows Server 2025 qualifies). Connect via Remote Desktop (RDP) and show the Windows guest computer name set to the uppercase surname followed by 235 (LASTNAME235). An EC2 display name is not the guest computer name. Assess the visible naming format without an independent roster comparison. Do not require the student to identify the machine they connected from. Stopping the VM to protect lab credits is guidance."
+  },
+  "3": {
+    "assignment": "3.6 Prove: Promoting Your Windows Server VM to a Domain Controller",
+    "tasks": "Show Active Directory Domain Services installed on the AWS Windows Server VM and promotion of the server to a domain controller in a newly created, named forest/domain. Show a separate domainadmin account with domain administrator privileges. After the restart, show logging in via Remote Desktop using a domain-qualified account such as DOMAIN\\domainadmin. Verify the signed-in domain account in both a GUI (e.g., Task Manager Users) and a command-line tool (e.g., whoami). Never require showing or repeating the DSRM password or other credentials."
+  },
+  "4": {
+    "assignment": "4.5 Prove: Users and Computers",
+    "completion_guidance": "Use spot checks for this recording. Award 15/15 when the recording shows the OU structure, the Hogwarts department folders, and a small representative sample of correct user placement and NTFS permissions. Opening an OU in Active Directory Users and Computers and showing the expected users in its right-hand list demonstrates both their existence and placement. Opening a department folder's Security tab and showing the selected account with the correct Allow checkmarks, or showing equivalent effective access or command output, demonstrates the permissions. A visible list of permission labels alone is insufficient because it appears regardless of which permissions are granted. The assignment still asks students to complete the entire setup, but the recording does not need to show the creation steps or every user, OU, folder, or permission individually. Deduct for contradictory evidence or an omitted required area, not for unsampled entries. If the automated sample is inconclusive, mark the criterion for instructor review and identify the area to check.",
+    "tasks": "Active Directory. Create these eight Organizational Units in Active Directory: Employees, HR, IT, Management, Research, Stakeholders, Accounting, and Auditors. Create and place the accounts as follows: HR — Harry. Research — Ron and Hermione. IT — Hagrid. Stakeholders — Dumbledore, Sirius, and Lupin. Management — McGonagall, Snape, and Moody. Auditors — Luna and Neville. Accounting — Dobby and Fred. No user is specified for Employees. ADUC, scripting, and equivalent ways of showing the correct final state are acceptable.\n\nFolder structure. Create a Hogwarts folder. Inside it, create eight sibling folders, each directly under Hogwarts: Employees, HR, IT, Management, Research, Accounting, Stakeholders, and Auditors. The file-system folders and the Active Directory OUs are distinct objects.\n\nNTFS permissions. Confirm the following effective allowed rights on the matched departmental folders: HR — Harry, Full Control. Research — Ron and Hermione, Modify. IT — Hagrid, Full Control. Stakeholders — Dumbledore, Sirius, and Lupin, Modify. Management — McGonagall, Snape, and Moody, Read and Write. Auditors — Luna and Neville, Full Control. Accounting — Dobby and Fred, Modify. No additional Employees permission is specified. Accept equivalent, verifiable settings from the security tab or scripts. Management Read and Write does not require Modify or Full Control, and show overbroad permissions if visible."
+  },
+  "5": {
+    "assignment": "5.3 Prove: Cybersecurity",
+    "tasks": "Show command-line enumeration of active network connections and listening ports, including process IDs. Identify two observed ports and explain their typical uses. Show enumeration of running services, then select two network-related services and explain their typical roles. Show inbound and outbound firewall allowance on TCP port 50000 (TCP only) and demonstrate enabling and disabling the rule or rules. Show that Windows Updates are scheduled to check daily."
+  }
+}

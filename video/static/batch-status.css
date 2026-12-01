@@ -1,0 +1,29 @@
+.batch-status-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4em;
+  padding: .3em .65em;
+  border-radius: 6px;
+  color: #4c5566;
+  background: #eef0f4;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.batch-status-badge::before {
+  flex: 0 0 .48em;
+  height: .48em;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.batch-status-badge[data-state="finalized"] { color: #196346; background: #e2f4e9; }
+.batch-status-badge[data-state="submitted"] { color: #07565b; background: #d9f1f0; }
+.batch-status-badge[data-state="ready"] { color: #244c92; background: #e8efff; }
+.batch-status-badge[data-state="manual"] { color: #754606; background: #fff0d2; }
+.batch-status-badge[data-state="error"] { color: #9a2c36; background: #fce9ec; }
+tbody tr:has(.batch-status-badge[data-state="finalized"]) { background: #f5fbf7; }
+tbody tr:has(.batch-status-badge[data-state="submitted"]) { background: #f0faf9; }
+.batch-actions { display: flex; flex-wrap: wrap; gap: 6px; }

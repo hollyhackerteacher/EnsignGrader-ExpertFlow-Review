@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>Ensign Video Grader</title>
+  <link rel="stylesheet" href="./static/styles.css">
+  <link rel="stylesheet" href="./static/batch-status.css">
+  <script src="./static/vendor/zip-native.min.js" defer></script>
+  <script src="./static/canvas-import.js" defer></script>
+  <script src="./static/student-picker.js" defer></script>
+  <script src="./static/review.js" defer></script>
+  <script src="./static/batch-status.js" defer></script>
+  <script src="./static/weekly-batch.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">▶</span><span>Ensign<span class="brand-sub">Video Grader</span></span></div>
+      <div class="rail-body">
+        <div class="add-actions">
+          <button class="button primary add" id="add"><span aria-hidden="true">＋</span> Add single recording</button>
+          <a class="button secondary add" href="?batch=new"><span aria-hidden="true">＋</span> Add batch recording</a>
+        </div>
+        <h2 class="rail-heading">Recordings <span id="count"></span></h2>
+        <nav id="queue" aria-label="Recordings"></nav>
+      </div>
+      <div class="rail-foot"><span class="local-dot"></span> <span id="workspace-type">Local workspace</span></div>
+    </aside>
+    <main>
+      <header class="top">
+        <nav class="grader-tabs" aria-label="Ensign graders">
+          <a href="/">Ponder Grader</a>
+          <a href="./" aria-current="page">Video Grader</a>
+          <a href="./students">Students</a>
+        </nav>
+        <span id="course-top">IT 235</span>
+      </header>
+      <nav class="batch-navigation" aria-label="Video grader workspace">
+        <a href="./" id="recordings-tab">Recordings</a>
+        <a href="?batch=new" id="weekly-tab">Weekly batch</a>
+      </nav>
+      <div class="workspace" id="workspace">
+        <a class="back-to-batch" id="back-to-batch" hidden>Back to batch</a>
+        <p class="notice" id="notice" role="status" hidden></p>
+        <section class="page-heading" id="heading" hidden>
+          <div>
+            <p class="assignment" id="assignment"></p>
+            <h1 id="name"></h1>
+            <p class="metadata" id="metadata"></p>
+          </div>
+          <div id="job-status" class="chip" role="status"></div>
+        </section>
+        <section class="panel processing" id="processing" hidden>
+          <h2 id="processing-title">Analyzing recording</h2>
+          <p id="processing-message" role="status"></p>
+          <progress id="progress" max="100"></progress>
+        </section>
+        <div class="review-grid" id="review" hidden>
+          <div class="media-column">
+            <section class="panel player-panel" id="recording-player" aria-label="Recording player">
+              <div class="panel-bar playback-bar">
+                <h2>Recording</h2>
+                <div class="playback-speeds" role="group" aria-label="Playback speed">
+                  <button type="button" data-speed="1" aria-pressed="true">1×</button>
+                  <button type="button" data-speed="1.5" aria-pressed="false">1.5×</button>
+                  <button type="button" data-speed="2" aria-pressed="false">2×</button>
+                  <button type="button" data-speed="3" aria-pressed="false">3×</button>
+                </div>
+                <span class="duration" id="duration"></span>
+              </div>
+              <video id="video" controls playsinline preload="metadata" aria-label="Submission recording"></video>
+              <div class="markers" id="markers"></div>
+            </section>
+            <section class="panel evidence-panel" id="evidence-panel" aria-labelledby="evidence-title">
+              <div class="panel-bar"><h2 id="evidence-title">Recording evidence</h2></div>
+              <div class="tabs" id="evidence-tabs" aria-label="Evidence view">
+                <button class="tab" type="button" id="speech-tab" aria-controls="evidence" aria-pressed="true">Transcript</button>
+                <button class="tab" type="button" id="frame-tab" aria-controls="evidence" aria-pressed="false">Screen frames</button>
+              </div>
+              <p id="evidence-notice" class="field-help" hidden></p>
+              <div id="evidence" class="evidence-list"></div>
+            </section>
+            <details class="panel scoring-audit" id="assignment-version-panel">
+              <summary>Assignment version <span id="assignment-version-label"></span></summary>
+              <p class="field-help" id="assigned-requirements"></p>
+              <form id="assignment-version-form" hidden>
+                <label>Saved version <select data-assignment-versions></select></label>
+                <label>Version label (optional) <input name="version_label" maxlength="80"></label>
+                <label>Assignment name <input name="assignment" maxlength="120"></label>
+                <label>Required tasks <textarea name="tasks" maxlength="16000" rows="5" required></textarea></label>
+                <button class="button secondary" type="submit">Rescore with this version</button>
+              </form>
+              <p id="assignment-version-status" class="field-help" role="status"></p>
+            </details>
+            <details class="panel scoring-audit" id="scoring-history">
+              <summary>Scoring history</summary>
+              <div id="scoring-runs"></div>
+            </details>
+          </div>
+          <section class="panel rubric-panel" aria-label="Rubric review">
+            <div class="rubric-head">
+              <div><h2>Rubric review</h2><p id="rubric-summary"></p></div>
+              <div class="total"><strong id="total"></strong><span id="total-label"></span></div>
+            </div>
+            <div id="criteria"></div>
+            <div class="rubric-foot">
+              <p id="save-status" role="status"></p>
+              <button class="button primary" id="save" disabled>Save overrides</button>
+            </div>
+            <section class="canvas-feedback" aria-labelledby="canvas-feedback-title">
+              <h2 id="canvas-feedback-title">Canvas feedback</h2>
+              <textarea id="feedback-text" rows="7" aria-labelledby="canvas-feedback-title" aria-describedby="feedback-note"></textarea>
+              <p id="feedback-note" class="field-help"></p>
+              <div class="feedback-actions">
+                <button class="button secondary" type="button" id="feedback-reset" hidden>Reset to rubric</button>
+                <button class="button primary" type="button" id="feedback-copy">Copy feedback</button>
+                <p id="feedback-status" role="status"></p>
+              </div>
+            </section>
+            <form class="final-grade" id="final-grade" aria-labelledby="final-grade-title">
+              <h2 id="final-grade-title">Final grade</h2>
+              <div id="final-grade-fields">
+                <div id="final-student">
+                  <label>Student <select data-student-select><option value="">Choose a student</option></select></label>
+                  <div data-student-new hidden>
+                    <label>Full name <input data-student-name maxlength="120"></label>
+                    <label>Student ID (optional) <input data-student-identifier maxlength="80"></label>
+                  </div>
+                </div>
+                <label>Final score <input name="total" type="number" min="0" step="1" required></label>
+                <label>Instructor notes (optional) <textarea name="note" maxlength="8000" rows="3"></textarea></label>
+                <p class="field-help" id="final-grade-media"></p>
+                <button type="submit" id="finalize" class="button primary">Finalize grade</button>
+              </div>
+              <p class="field-help" id="final-grade-status" role="status"></p>
+              <a id="final-grade-profile" href="./students" hidden>Open student report</a>
+            </form>
+          </section>
+        </div>
+      </div>
+      <div class="workspace" id="batch-workspace" hidden>
+        <p class="notice" id="batch-notice" role="status" hidden></p>
+        <div class="batch-layout">
+          <div>
+            <section id="new-batch">
+              <div class="page-heading">
+                <div><p class="assignment" id="batch-assignment"></p><h1>Weekly batch</h1></div>
+              </div>
+              <form id="batch-form" class="panel batch-form">
+                <label>Week number <input type="number" name="week" min="1" max="99" step="1" value="4" required></label>
+                <details class="assignment-entry" data-assignment-details>
+                  <summary>Assignment requirements</summary>
+                  <label>Saved version <select data-assignment-versions></select></label>
+                  <label>Version label (optional) <input name="version_label" maxlength="80"></label>
+                  <label>Assignment name <input name="assignment" maxlength="120"></label>
+                  <label>Required tasks <textarea name="tasks" rows="6" maxlength="16000" required></textarea></label>
+                </details>
+                <p class="field-help" data-assignment-note role="status"></p>
+                <div class="batch-entry-options source-options" role="group" aria-label="Recording entry method">
+                  <button class="source-option" type="button" id="batch-form-option" aria-pressed="true">Fill in rows</button>
+                  <button class="source-option" type="button" id="batch-paste-option" aria-pressed="false">Paste a list</button>
+                  <button class="source-option" type="button" id="batch-canvas-option" aria-pressed="false">Canvas ZIP</button>
+                </div>
+                <div id="batch-row-entry">
+                  <div class="batch-input-head" aria-hidden="true">
+                    <span>Student first name</span><span>YouTube link</span>
+                  </div>
+                  <div id="batch-input-rows"></div>
+                  <div class="batch-row-actions">
+                    <button class="button secondary" type="button" id="batch-add-row">Add row</button>
+                    <span class="field-help" id="batch-row-count" role="status"></span>
+                  </div>
+                  <template id="batch-row-template">
+                    <div class="batch-input-row">
+                      <label><span class="batch-cell-label">Student first name</span><input class="student-name" type="text" maxlength="60" autocomplete="off" placeholder="First name"></label>
+                      <label><span class="batch-cell-label">YouTube link</span><input class="student-link" type="url" maxlength="8192" inputmode="url" data-youtube-url placeholder="https://youtu.be/…"></label>
+                      <button class="batch-remove-row" type="button" title="Remove row">×</button>
+                    </div>
+                  </template>
+                </div>
+                <div id="batch-paste-entry" hidden>
+                  <label>Student first names and YouTube links
+                    <textarea name="rows" rows="9" maxlength="150000" aria-describedby="batch-paste-help" disabled placeholder="Maya, https://youtu.be/…&#10;Jordan, https://www.youtube.com/watch?v=…"></textarea>
+                  </label>
+                  <p id="batch-paste-help" class="field-help">Paste two spreadsheet columns, or use a comma between the name and link. Enter one student per line.</p>
+                </div>
+                <div id="batch-canvas-entry" hidden>
+                  <label>Canvas submissions ZIP
+                    <input type="file" name="archive" accept=".zip,application/zip" aria-describedby="canvas-zip-help" disabled>
+                  </label>
+                  <p id="canvas-zip-help" class="field-help">Choose the ZIP from Canvas Download Submissions. Open the finished report in this browser to see the imported student names.</p>
+                </div>
+                <p class="field-help" id="batch-email-help"></p>
+                <p class="batch-form-status" id="batch-submit-status" role="status"></p>
+                <button class="button primary" id="start-batch">Start batch</button>
+              </form>
+            </section>
+            <section id="batch-detail" hidden>
+              <div class="page-heading">
+                <div><p class="assignment" id="detail-assignment"></p><h1 id="batch-title"></h1></div>
+                <a class="button secondary batch-link" href="?batch=new">New batch</a>
+              </div>
+              <div class="panel batch-results">
+                <div class="batch-total">
+                  <p id="batch-counts" role="status"></p>
+                  <progress id="batch-progress" aria-label="Recordings processed"></progress>
+                  <p class="field-help" id="batch-email-status"></p>
+                  <p class="field-help" id="batch-roster-status" hidden>Student names are available in the browser that imported this ZIP.</p>
+                  <p class="field-help">Finalize saves the score and feedback and removes the local video. Mark submitted after entering the grade in Canvas.</p>
+                  <p class="field-help" id="batch-action-status" role="status"></p>
+                </div>
+                <div class="batch-table">
+                  <table>
+                    <thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Score</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+                    <tbody id="batch-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+          <aside class="panel batch-history" aria-label="Weekly batch history">
+            <h2>Previous batches</h2>
+            <div id="batch-history"></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="batch-feedback-dialog" aria-labelledby="batch-feedback-title">
+    <form method="dialog">
+      <div class="dialog-head"><h2 id="batch-feedback-title">Copy feedback</h2></div>
+      <p>Press Ctrl+C or Command+C to copy the selected feedback.</p>
+      <label>Feedback<textarea id="batch-feedback-text" rows="7" readonly></textarea></label>
+      <div class="dialog-actions"><button class="button secondary">Close</button></div>
+    </form>
+  </dialog>
+  <dialog id="upload-dialog" aria-labelledby="upload-title">
+    <form id="upload">
+      <div class="dialog-head">
+        <h2 id="upload-title">Add a recording</h2>
+        <button class="close" type="button" id="close" aria-label="Close">×</button>
+      </div>
+      <div class="source-options" role="group" aria-label="Recording source">
+        <button class="source-option" type="button" id="link-option" aria-pressed="true">Paste a link</button>
+        <button class="source-option" type="button" id="file-option" aria-pressed="false">Upload a file</button>
+      </div>
+      <label id="link-field">Recording URL
+        <input type="url" name="video_url" placeholder="https://…" maxlength="8192" aria-describedby="link-help" data-youtube-url required autofocus>
+        <span class="field-help" id="link-help">Use a video file or viewing link the grader can open without signing in.</span>
+      </label>
+      <label id="file-field" hidden>Recording file
+        <input type="file" name="recording" accept=".mp4,.mov,.webm,.mkv" disabled>
+      </label>
+      <label>Week number <input type="number" name="week" min="1" max="99" step="1" value="4" required></label>
+      <details class="upload-details assignment-entry" data-assignment-details>
+        <summary>Assignment requirements</summary>
+        <label>Saved version <select data-assignment-versions></select></label>
+        <label>Version label (optional) <input name="version_label" maxlength="80"></label>
+        <label>Assignment name <input name="assignment" maxlength="120"></label>
+        <label>Required tasks <textarea name="tasks" rows="5" maxlength="16000" required></textarea></label>
+      </details>
+      <p class="field-help" data-assignment-note role="status"></p>
+      <details class="upload-details"><summary>Optional recording name</summary>
+        <label>Display name <input name="name" maxlength="120" placeholder="Use the filename"></label>
+      </details>
+      <p id="upload-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancel" type="button">Cancel</button>
+        <button class="button primary" id="submit">Analyze recording</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

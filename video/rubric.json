@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "course": "IT 235",
+  "week": 4,
+  "assignment": "Active Directory and NTFS permissions",
+  "tasks": "Active Directory. Create these eight Organizational Units in Active Directory: Employees, HR, IT, Management, Research, Stakeholders, Accounting, and Auditors. Create and place the accounts as follows: HR — Harry. Research — Ron and Hermione. IT — Hagrid. Stakeholders — Dumbledore, Sirius, and Lupin. Management — McGonagall, Snape, and Moody. Auditors — Luna and Neville. Accounting — Dobby and Fred. No user is specified for Employees. ADUC, scripting, and equivalent ways of showing the correct final state are acceptable.\n\nFolder structure. Create a Hogwarts folder. Inside it, create eight sibling folders, each directly under Hogwarts: Employees, HR, IT, Management, Research, Accounting, Stakeholders, and Auditors. The file-system folders and the Active Directory OUs are distinct objects.\n\nNTFS permissions. Confirm the following effective allowed rights on the matched departmental folders: HR — Harry, Full Control. Research — Ron and Hermione, Modify. IT — Hagrid, Full Control. Stakeholders — Dumbledore, Sirius, and Lupin, Modify. Management — McGonagall, Snape, and Moody, Read and Write. Auditors — Luna and Neville, Full Control. Accounting — Dobby and Fred, Modify. No additional Employees permission is specified. Accept equivalent, verifiable settings from the security tab or scripts. Management Read and Write does not require Modify or Full Control, and show overbroad permissions if visible.",
+  "criteria": [
+    {
+      "id": "completion",
+      "title": "Completion of Required Tasks",
+      "description": "The recording clearly showcases the requested work, thoroughly and accurately completed.",
+      "levels": {
+        "15": "All required outcomes are shown clearly and accurately.",
+        "12": "Most required outcomes are shown and correct, with minor omissions or errors.",
+        "8": "Substantial work is shown, with meaningful omissions or errors.",
+        "4": "Limited required work is demonstrated.",
+        "0": "Usable evidence shows no required outcome was completed or demonstrated."
+      }
+    },
+    {
+      "id": "recording",
+      "title": "Recording Requirements",
+      "description": "The needed screen actions and results are visible long enough to review against the assignment.",
+      "levels": {
+        "15": "The relevant screen actions and results can be reviewed throughout.",
+        "12": "Most actions and results can be reviewed, with an isolated result hidden or shown too briefly.",
+        "8": "Several actions or results are visible, while important evidence is obscured or off screen.",
+        "4": "Only a small portion of the technical work is visible for review.",
+        "0": "The recording provides no usable view of the technical work."
+      }
+    },
+    {
+      "id": "voiceover",
+      "title": "Voiceover Requirements",
+      "description": "Give full credit for relevant narration, even a brief description of the steps. Detailed rationale and insights are welcome.",
+      "levels": {
+        "15": "The voiceover makes a meaningful connection to the demonstrated work.",
+        "0": "There is clearly no voiceover, or the narration is wholly unrelated or nonsensical."
+      }
+    },
+    {
+      "id": "communication",
+      "title": "Communication of Technical Concepts",
+      "description": "The student talks about the technical work and connects their actions to the relevant concepts or results. Everyday language and brief walkthroughs earn credit.",
+      "levels": {
+        "15": "The student makes a meaningful, technically sound connection between an action and its concept or result. One relevant connection is enough.",
+        "12": "The student makes useful technical connections, with a verified minor misconception.",
+        "8": "The student describes relevant work, with a major verified misconception or limited connection to the technical concepts.",
+        "4": "The student briefly references the work with little work-specific technical content.",
+        "0": "The recording establishes that no work-related technical concepts were communicated."
+      }
+    }
+  ]
+}

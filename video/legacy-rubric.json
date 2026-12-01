@@ -1,0 +1,28 @@
+{
+  "course": "IT 235",
+  "assignment": "Verify a VM web service",
+  "criteria": [
+    {
+      "id": "reachability",
+      "title": "Reach the service from a client",
+      "kind": "frame",
+      "description": "Show a successful request from a separate client to the assigned VM’s web service. A browser, terminal, or any equivalent test can establish this.",
+      "levels": {
+        "4": "The recording establishes the separate client, the assigned destination, and a successful web service response.",
+        "2": "The recording visibly demonstrates a successful request to the service on the VM itself.",
+        "0": "Readable evidence shows an unsuccessful test with no subsequent success in the inspected evidence."
+      }
+    },
+    {
+      "id": "explanation",
+      "title": "Explain what the test proves",
+      "kind": "speech",
+      "description": "Identify where you ran the test and explain what the result tells you about the service.",
+      "levels": {
+        "2": "The student correctly identifies where the test ran and accurately explains what the result establishes.",
+        "1": "The student accurately explains one of those two points.",
+        "0": "The audible explanation is incorrect on both points."
+      }
+    }
+  ]
+}

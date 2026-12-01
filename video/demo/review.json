@@ -1,0 +1,23 @@
+{
+  "id": "demo",
+  "name": "Sample submission",
+  "filename": "it235-sample.mp4",
+  "status": "ready",
+  "progress": 100,
+  "duration": 32,
+  "message": "",
+  "evidence": [
+    {"id": "frame-0001", "kind": "frame", "start": 0, "end": 0, "text": "Windows PowerShell\nPS C:\\Lab> hostname\nclient01", "image": "frame-0001.jpg"},
+    {"id": "speech-1", "kind": "speech", "start": 2, "end": 8, "text": "I'll check whether the web service on the assigned virtual machine is responding."},
+    {"id": "frame-0002", "kind": "frame", "start": 10, "end": 10, "text": "PS C:\\Lab> curl.exe -I http://web01", "image": "frame-0002.jpg"},
+    {"id": "frame-0003", "kind": "frame", "start": 16, "end": 16, "text": "PS C:\\Lab> hostname\nclient01\nPS C:\\Lab> curl.exe -I http://web01\nHTTP/1.1 200 OK\nContent-Type: text/html", "image": "frame-0003.jpg"},
+    {"id": "speech-2", "kind": "speech", "start": 22, "end": 27, "text": "A two hundred response tells me the web service answered my request."}
+  ],
+  "proposals": [
+    {"id": "completion", "status": "demonstrated", "points": 15, "reason": "The recording shows a request to the lab web service and its successful HTTP 200 response.", "evidence_ids": ["frame-0003"]},
+    {"id": "recording", "status": "demonstrated", "points": 15, "reason": "You keep the terminal command and HTTP response on screen long enough to review the result.", "evidence_ids": ["frame-0003"]},
+    {"id": "voiceover", "status": "demonstrated", "points": 15, "reason": "You explain that HTTP 200 indicates the request succeeded, which meets the voiceover requirement.", "evidence_ids": ["speech-1", "speech-2"]},
+    {"id": "communication", "status": "demonstrated", "points": 15, "reason": "You connect the HTTP 200 response to the web service answering your request.", "evidence_ids": ["frame-0003", "speech-2"]}
+  ],
+  "overrides": {}
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=Ensign Video Grader
+After=network-online.target ensigngrader.service
+Wants=network-online.target
+
+[Service]
+User=ensignvideo
+Group=ensignvideo
+WorkingDirectory=/opt/ensignvideo/current
+EnvironmentFile=/etc/ensignvideo.env
+ExecStart=/opt/ensignvideo/venv/bin/python -u app.py --port 8765 --data /var/lib/ensignvideo
+Restart=on-failure
+RestartSec=3
+StateDirectory=ensignvideo
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

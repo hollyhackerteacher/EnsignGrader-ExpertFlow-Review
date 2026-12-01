@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students | Ensign Grader</title>
+  <link rel="stylesheet" href="./static/styles.css">
+  <link rel="stylesheet" href="./static/students.css">
+  <script src="./static/student-picker.js" defer></script>
+  <script src="./static/gradebook-view.js" defer></script>
+  <script src="./static/students.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="grader-tabs" aria-label="Ensign graders">
+      <a href="/">Ponder Grader</a>
+      <a href="./">Video Grader</a>
+      <a href="./students" aria-current="page">Students</a>
+    </nav>
+    <span id="course-top">IT 235</span>
+  </header>
+  <main class="student-workspace">
+    <h1>Students</h1>
+    <p id="roster-status" role="status"></p>
+    <div class="canvas-gradebook">
+      <label>Gradebook <select id="gradebook-select"><option value="">All roster / Grader reviews</option></select></label>
+      <details id="gradebook-upload">
+        <summary>Upload Canvas CSV</summary>
+        <form id="gradebook-form">
+          <label>Semester or block <input name="term" type="text" maxlength="80" list="gradebook-terms" placeholder="Fall 2026 Block 2" required></label>
+          <datalist id="gradebook-terms"></datalist>
+          <label>Canvas gradebook CSV <input name="csv" type="file" accept=".csv,text/csv" required></label>
+          <button class="button primary">Import gradebook</button>
+        </form>
+      </details>
+      <p id="gradebook-status" role="status"></p>
+    </div>
+    <div class="student-layout">
+      <aside class="roster" aria-label="Student roster">
+        <label for="roster-search">Find a student</label>
+        <input id="roster-search" type="search" placeholder="Search by name or ID">
+        <nav id="student-list" aria-label="Students"></nav>
+        <details class="add-student">
+          <summary>Add a student</summary>
+          <form id="new-student">
+            <label>Full name <input name="name" maxlength="120" required></label>
+            <label>Student ID (optional) <input name="identifier" maxlength="80"></label>
+            <button class="button primary">Add student</button>
+            <p id="student-add-status" role="status"></p>
+          </form>
+        </details>
+      </aside>
+      <div class="student-report">
+        <section id="student-profile" aria-labelledby="student-name" hidden>
+          <button type="button" class="back-check-ins" id="back-check-ins" hidden>Back to class check-ins</button>
+          <div class="student-profile-head">
+            <h2 id="student-name"></h2>
+            <p id="student-identifier"></p>
+          </div>
+          <section id="canvas-student" aria-label="Canvas scores and check-in ideas" hidden></section>
+          <div class="assignment-scores" id="student-scores"></div>
+        </section>
+        <p id="choose-student" class="empty">Choose a student to see their finalized grades.</p>
+        <section id="gradebook-overview" class="panel" aria-label="Class check-in list" hidden></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
